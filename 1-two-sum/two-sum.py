@@ -1,13 +1,9 @@
 class Solution:
     def twoSum(self, nums: List[int], target: int) -> List[int]:
-        num_dict = {}
-
+        seen = {}
         for i, num in enumerate(nums):
-            complement = target - num
-
-            if complement in num_dict:
-                return [num_dict[complement], i]
-
-            num_dict[num] = i
-
+            comp = target - num
+            if comp in seen:
+                return [seen[comp], i]
+            seen[num] = i
         return []
